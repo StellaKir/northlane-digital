@@ -1,0 +1,189 @@
+html {
+  background: var(--color-bg);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-width: 320px;
+  position: relative;
+
+  font-size: 16px;
+  line-height: 1.6;
+
+  overflow-x: hidden;
+}
+
+/* =========================
+   GLOBAL BACKGROUND GRID
+========================== */
+
+body::before {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+
+  background-size: 78px 78px;
+
+  z-index: -1;
+}
+
+/* =========================
+   CONTAINER
+========================== */
+
+.container {
+  width: min(
+    calc(100% - (var(--container-padding) * 2)),
+    var(--container-width)
+  );
+
+  margin-inline: auto;
+}
+
+/* =========================
+   SECTIONS
+========================== */
+
+section {
+  position: relative;
+}
+
+.section {
+  padding-block: var(--section-padding);
+}
+
+/* =========================
+   TEXT
+========================== */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  line-height: 1.05;
+}
+
+p {
+  color: var(--color-text-muted);
+}
+
+/* =========================
+   ACCENT
+========================== */
+
+.text-accent {
+  color: var(--color-accent);
+}
+
+/* =========================
+   SECTION EYEBROW
+========================== */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  font-family: var(--font-mono);
+
+  color: var(--color-accent);
+
+  font-size: 12px;
+  font-weight: 500;
+
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+
+  width: 28px;
+  height: 1px;
+
+  background-color: var(--color-accent);
+}
+
+/* =========================
+   BUTTONS
+========================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 48px;
+
+  padding: 0 26px;
+
+  border-radius: var(--radius-pill);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #050b12;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   FIXED WARM GLOW
+========================== */
+
+body::after {
+  content: "";
+
+  position: fixed;
+
+  width: 1000px;
+  height: 1000px;
+
+  top: -430px;
+  right: -430px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(242, 165, 22, 0.09) 0%,
+    rgba(242, 165, 22, 0.065) 18%,
+    rgba(242, 165, 22, 0.04) 35%,
+    rgba(242, 165, 22, 0.02) 52%,
+    rgba(242, 165, 22, 0.008) 67%,
+    transparent 82%
+  );
+
+  filter: blur(18px);
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+.site-header,
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}

@@ -1,0 +1,176 @@
+/* =========================
+   SERVICES
+========================== */
+
+.services {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* =========================
+   CONTAINER
+========================== */
+
+.services-container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================
+   INTRO
+========================== */
+
+.services-intro {
+  display: flex;
+  flex-direction: column;
+}
+
+.services .eyebrow {
+  margin-bottom: 38px;
+}
+
+/* =========================
+   HEADING AREA
+========================== */
+
+.services-heading-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 70px;
+
+  align-items: start;
+}
+
+/* =========================
+   TITLE
+========================== */
+
+.services-title {
+  max-width: 580px;
+
+  display: flex;
+  flex-direction: column;
+
+  font-size: clamp(46px, 4vw, 64px);
+
+  font-weight: 800;
+
+  letter-spacing: -0.05em;
+
+  line-height: 1.05;
+}
+
+/* =========================
+   COPY
+========================== */
+
+.services-copy {
+  max-width: 620px;
+
+  padding-top: 8px;
+}
+
+.services-copy p {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.services-copy-strong {
+  margin-top: 30px;
+
+  color: var(--color-text) !important;
+
+  font-weight: 700;
+}
+
+/* =========================
+   SERVICES LIST
+========================== */
+
+.services-list {
+  margin-top: 65px;
+}
+
+/* =========================
+   SMALL LABEL
+========================== */
+
+.services-list-label {
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid var(--color-border);
+
+  font-family: var(--font-mono);
+
+  font-size: 10px;
+
+  font-weight: 500;
+
+  letter-spacing: 0.23em;
+
+  text-transform: uppercase;
+
+  color: var(--color-accent);
+}
+
+/* =========================
+   SERVICE ROW
+========================== */
+
+.service-row {
+  display: grid;
+  grid-template-columns: 0.75fr 1fr;
+
+  gap: 70px;
+  align-items: center;
+
+  min-height: 82px;
+
+  border-bottom: 1px solid var(--color-border);
+
+  transition:
+    background-color var(--transition-normal),
+    padding-left var(--transition-normal);
+}
+
+/* =========================
+   SERVICE TITLE
+========================== */
+
+.service-row h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* =========================
+   SERVICE DESCRIPTION
+========================== */
+
+.service-row p {
+  font-size: 14px;
+
+  line-height: 1.7;
+
+  color: var(--color-text-muted);
+}
+
+/* =========================
+   HOVER
+========================== */
+
+.service-row {
+  transition:
+    background-color var(--transition-normal),
+    padding-left var(--transition-normal);
+}
+
+.service-row:hover {
+  padding-left: 14px;
+
+  background-color: rgba(255, 255, 255, 0.015);
+}
+
+.service-row:hover h3 {
+  color: var(--color-accent);
+}
