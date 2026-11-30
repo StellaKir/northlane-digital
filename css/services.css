@@ -114,63 +114,120 @@
 }
 
 /* =========================
-   SERVICE ROW
+   SERVICE CARDS
 ========================== */
 
-.service-row {
-  display: grid;
-  grid-template-columns: 0.75fr 1fr;
+.services-list {
+  margin-top: 65px;
 
-  gap: 70px;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
 
-  min-height: 82px;
-
-  border-bottom: 1px solid var(--color-border);
-
-  transition:
-    background-color var(--transition-normal),
-    padding-left var(--transition-normal);
+  gap: 34px;
 }
 
-/* =========================
-   SERVICE TITLE
-========================== */
+.service-card:nth-child(1) {
+  z-index: 1;
+}
 
-.service-row h3 {
-  font-size: 15px;
-  font-weight: 700;
+.service-card:nth-child(2) {
+  z-index: 2;
+}
+
+.service-card:nth-child(3) {
+  z-index: 3;
+}
+
+.service-card:nth-child(4) {
+  z-index: 4;
+}
+
+.service-card {
+  position: sticky;
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 28px;
+
+  min-height: 250px;
+
+  padding: 52px 60px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+
+  background: #081626;
+}
+
+.service-card:nth-child(1) {
+  top: 100px;
+  z-index: 1;
+}
+
+.service-card:nth-child(2) {
+  top: 125px;
+  z-index: 2;
+}
+
+.service-card:nth-child(3) {
+  top: 150px;
+  z-index: 3;
+}
+
+.service-card:nth-child(4) {
+  top: 175px;
+  z-index: 4;
+}
+
+/* NUMBER */
+
+.service-number {
+  font-family: var(--font-heading);
+
+  font-size: 62px;
+  font-weight: 800;
+
+  line-height: 1;
+
+  color: rgba(232, 160, 32, 0.5);
+}
+
+/* CONTENT */
+
+.service-content {
+  max-width: 820px;
+}
+
+/* TITLE */
+
+.service-content h3 {
+  margin: 0;
+
+  font-size: 28px;
+  font-weight: 800;
+
   color: var(--color-text);
 }
 
-/* =========================
-   SERVICE DESCRIPTION
-========================== */
+/* ORANGE LINE */
 
-.service-row p {
-  font-size: 14px;
+.service-tagline {
+  margin-top: 8px;
 
-  line-height: 1.7;
+  font-size: 16px;
+  font-weight: 600;
+
+  color: var(--color-accent);
+}
+
+/* DESCRIPTION */
+
+.service-description {
+  max-width: 800px;
+
+  margin-top: 26px;
+
+  font-size: 15px;
+  line-height: 1.8;
 
   color: var(--color-text-muted);
-}
-
-/* =========================
-   HOVER
-========================== */
-
-.service-row {
-  transition:
-    background-color var(--transition-normal),
-    padding-left var(--transition-normal);
-}
-
-.service-row:hover {
-  padding-left: 14px;
-
-  background-color: rgba(255, 255, 255, 0.015);
-}
-
-.service-row:hover h3 {
-  color: var(--color-accent);
 }

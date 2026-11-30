@@ -47,14 +47,14 @@
   z-index: 1;
 
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.15fr 0.85fr;
 
   align-items: center;
 
   gap: 40px;
 
-  padding-top: 35px;
-  padding-bottom: 75px;
+  padding-top: 25px;
+  padding-bottom: 45px;
 }
 
 /* =========================
@@ -62,11 +62,26 @@
 ========================== */
 
 .hero-content {
-  max-width: 620px;
+  max-width: 800px;
+  transform: translateX(38px);
+  padding-top: 100px;
 }
 
-.hero .eyebrow {
-  margin-bottom: 34px;
+.hero-eyebrow {
+  margin-bottom: 24px;
+
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+
+  color: var(--color-accent);
+}
+
+.hero-eyebrow::before {
+  display: none;
 }
 
 /* =========================
@@ -74,21 +89,20 @@
 ========================== */
 
 .hero-title {
-  display: flex;
-  flex-direction: column;
+  max-width: 760px;
+  margin: 0;
 
-  font-size: clamp(58px, 5.4vw, 82px);
-
+  font-family: var(--font-heading);
+  font-size: clamp(64px, 5.6vw, 92px);
   font-weight: 800;
 
-  letter-spacing: -0.06em;
-
-  line-height: 0.95;
+  line-height: 1.03;
+  letter-spacing: -0.05em;
 
   color: var(--color-text);
 }
 
-.hero-title span {
+.hero-title > span {
   display: block;
 }
 
@@ -135,13 +149,34 @@
 
   gap: 24px;
 
-  margin-top: 34px;
+  margin-top: 22px;
 }
 
 .hero-primary-btn {
-  min-height: 52px;
+  min-height: 36px;
+  padding: 0 30px;
+  background: linear-gradient(135deg, #f1af21, #e99a12);
+  color: #071222;
+  border: 1px solid rgba(255, 195, 75, 0.65);
 
-  padding-inline: 26px;
+  box-shadow:
+    0 0 12px rgba(242, 165, 22, 0.25),
+    0 0 28px rgba(242, 165, 22, 0.16),
+    0 6px 20px rgba(0, 0, 0, 0.2);
+
+  transition:
+    background 300ms ease,
+    transform 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.hero-primary-btn:hover {
+  background: linear-gradient(135deg, #edae27, #f2a516);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 16px rgba(242, 165, 22, 0.4),
+    0 0 38px rgba(242, 165, 22, 0.25),
+    0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
 .hero-secondary-link {
@@ -176,7 +211,7 @@
   width: 100%;
   height: 560px;
 
-  transform: translateX(-55px);
+  transform: translate(-55px, -32px);
 }
 
 /* =========================
@@ -191,6 +226,23 @@
   box-shadow: 0 22px 70px rgba(0, 0, 0, 0.28);
 
   overflow: hidden;
+
+  /* αρχικά έξω δεξιά */
+  opacity: 0;
+  transform: translateX(350px);
+
+  transition:
+    transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1s ease,
+    border-color 400ms ease,
+    box-shadow 500ms ease;
+
+  will-change: transform, opacity;
+}
+
+.hero-card.is-visible {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 /* =========================
@@ -201,7 +253,7 @@
   width: 275px;
   height: 210px;
 
-  right: 70px;
+  right: 110px;
   top: 25px;
 
   padding: 24px;
@@ -325,7 +377,7 @@
   width: 285px;
   height: 220px;
 
-  right: 25px;
+  right: 50px;
   top: 175px;
 
   border-radius: 14px;
@@ -416,8 +468,8 @@
   width: 300px;
   height: 225px;
 
-  right: -5px;
-  top: 335px;
+  right: -20px;
+  top: 324px;
 
   padding: 18px 22px;
 
@@ -655,17 +707,17 @@
 
 .hero-step-one {
   top: 42px;
-  right: 360px;
+  right: 400px;
 }
 
 .hero-step-two {
   top: 190px;
-  right: 315px;
+  right: 340px;
 }
 
 .hero-step-three {
-  top: 350px;
-  right: 275px;
+  top: 339px;
+  right: 290px;
 }
 
 /* =========================
@@ -676,51 +728,69 @@
   position: absolute;
 
   left: 50%;
-  bottom: 10px;
+  bottom: 5px;
 
   transform: translateX(-50%);
 
   display: flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: center;
 
-  gap: 5px;
-
-  font-family: var(--font-mono);
-
-  font-size: 10px;
-
-  letter-spacing: 0.25em;
+  width: 44px;
+  height: 44px;
 
   color: #7291b1;
 
-  transition: color var(--transition-fast);
+  cursor: pointer;
+
+  z-index: 20;
+  pointer-events: auto;
+
+  transition:
+    color 300ms ease,
+    transform 300ms ease;
 }
 
 .hero-explore:hover {
   color: var(--color-accent);
+  transform: translateX(-50%) translateY(4px);
 }
 
 .hero-explore-arrow {
-  font-size: 28px;
-
+  font-size: 30px;
   line-height: 1;
+  position: relative;
+  z-index: 2;
+}
 
-  letter-spacing: 0;
+.hero-explore::before {
+  content: "";
+
+  position: absolute;
+  left: 100%;
+  top: 50%;
+
+  width: min(1400px, calc(100vw - 48px));
+  height: 0.8px;
+
+  transform: translate(-50%, -50%);
+
+  background: linear-gradient(
+    to right,
+    rgba(232, 160, 32, 0.75) 0%,
+    rgba(232, 160, 32, 0.35) 35%,
+    transparent calc(50% - 35px),
+    transparent calc(50% + 35px),
+    rgba(0, 0, 0, 0.18) calc(50% + 35px),
+    rgba(0, 0, 0, 0.05) 100%
+  );
+
+  pointer-events: none;
 }
 
 /* =========================
    HERO CARDS HOVER
 ========================== */
-
-.hero-card {
-  transition:
-    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 400ms ease,
-    box-shadow 500ms ease;
-
-  will-change: transform;
-}
 
 /* κάθε card μεγαλώνει λίγο στο hover */
 .hero-card:hover {

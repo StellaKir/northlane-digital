@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/variables.css" />
     <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/intro.css" />
 
     <!-- Sections -->
     <link rel="stylesheet" href="css/navbar.css" />
@@ -37,56 +38,71 @@
 
   <body>
     <header class="site-header">
-      <header class="site-header">
-        <div class="container navbar">
-          <a href="#hero" class="navbar-brand">
-            <span class="brand-mark" aria-hidden="true">
-              <span class="brand-line brand-line-left"></span>
-              <span class="brand-line brand-line-right"></span>
-              <span class="brand-line brand-line-bottom"></span>
-            </span>
+      <div class="container navbar">
+        <a href="#hero" class="navbar-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-line brand-line-left"></span>
+            <span class="brand-line brand-line-right"></span>
+            <span class="brand-line brand-line-bottom"></span>
+          </span>
 
-            <span class="brand-name">NORTHLANE DIGITAL</span>
-          </a>
+          <span class="brand-name">NORTHLANE DIGITAL</span>
+        </a>
 
-          <nav class="navbar-nav" aria-label="Main navigation">
-            <a href="#services" class="nav-link">Services</a>
-            <a href="#projects" class="nav-link">Projects</a>
-            <a href="#process" class="nav-link">Process</a>
-            <a href="#about" class="nav-link">About</a>
-          </nav>
+        <nav class="navbar-nav" aria-label="Main navigation">
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#process" class="nav-link">Process</a>
+          <a href="#about" class="nav-link">About</a>
+        </nav>
 
-          <div class="navbar-actions">
-            <div class="language-switcher" aria-label="Language selector">
-              <button class="language-btn active" type="button">EN</button>
-              <button class="language-btn" type="button">GR</button>
-            </div>
-
-            <a href="#contact" class="btn btn-primary navbar-contact">
-              Contact
-            </a>
+        <div class="navbar-actions">
+          <div class="language-switcher" aria-label="Language selector">
+            <button class="language-btn active" type="button">EN</button>
+            <button class="language-btn" type="button">GR</button>
           </div>
+
+          <a href="#contact" class="btn btn-primary navbar-contact">
+            Contact
+          </a>
         </div>
-      </header>
+      </div>
     </header>
 
     <main>
+      <section class="intro-screen" id="intro">
+        <div class="intro-content">
+          <p class="intro-hello">HELLO,</p>
+
+          <h1 class="intro-title">
+            <span id="typingText"></span><span class="typing-dot">.</span>
+          </h1>
+        </div>
+
+        <a href="#hero" class="intro-scroll" aria-label="Scroll to website">
+          <span>⌄</span>
+        </a>
+      </section>
       <section id="hero" class="hero">
         <div class="container hero-container">
           <div class="hero-content">
-            <div class="eyebrow">Boutique Web Studio</div>
+            <div class="eyebrow hero-eyebrow">
+              Boutique Studio · Web &amp; Digital Products
+            </div>
 
             <h1 class="hero-title">
-              NORTHLANE
-              <span>DIGITAL</span>
+              We turn ideas
+              <span>into</span>
+              <span>websites and</span>
+              <span>digital products</span>
+              <span>that feel</span>
+              <span>unmistakably</span>
+              <span>yours.</span>
             </h1>
 
-            <p class="hero-description">
-              A boutique web studio building custom websites, products and
-              brands for ambitious businesses.
+            <p class="hero-note">
+              Small team. Direct collaboration. From first idea to launch.
             </p>
-
-            <p class="hero-note">Small team. Direct collaboration.</p>
 
             <div class="hero-actions">
               <a href="#contact" class="btn btn-primary hero-primary-btn">
@@ -226,8 +242,7 @@
           </div>
         </div>
 
-        <a href="#services" class="hero-explore">
-          <span>EXPLORE</span>
+        <a href="#services" class="hero-explore" aria-label="Go to services">
           <span class="hero-explore-arrow">⌄</span>
         </a>
       </section>
@@ -259,42 +274,74 @@
           </div>
 
           <div class="services-list">
-            <div class="services-list-label">What we do</div>
+            <article class="service-card">
+              <span class="service-number">01</span>
 
-            <article class="service-row">
-              <h3>Web Development</h3>
+              <div class="service-content">
+                <h3>Web Development</h3>
 
-              <p>
-                Custom websites, portals and dashboards built in React &amp;
-                Next.js, never templates.
-              </p>
+                <p class="service-tagline">
+                  Built from scratch, built for you.
+                </p>
+
+                <p class="service-description">
+                  No templates, no shortcuts. We build custom websites, portals
+                  and dashboards designed around how your business actually
+                  works: the way people navigate them, the content they need to
+                  find, the actions you want them to take. Fast, clean, and
+                  built to grow with you.
+                </p>
+              </div>
             </article>
 
-            <article class="service-row">
-              <h3>Mobile Apps</h3>
+            <article class="service-card">
+              <span class="service-number">02</span>
 
-              <p>
-                Native-feeling apps for iOS and Android from a single React
-                Native codebase.
-              </p>
+              <div class="service-content">
+                <h3>Mobile Apps</h3>
+
+                <p class="service-tagline">One app, every platform.</p>
+
+                <p class="service-description">
+                  Native-feeling apps for iOS and Android, built without the
+                  double work or the double cost. From first sketch to the App
+                  Store, we design and build mobile experiences that feel as
+                  considered as the brand behind them.
+                </p>
+              </div>
             </article>
 
-            <article class="service-row">
-              <h3>UI/UX &amp; Web Design</h3>
+            <article class="service-card">
+              <span class="service-number">03</span>
 
-              <p>
-                Interfaces designed around real user journeys, so people find
-                what they came for.
-              </p>
+              <div class="service-content">
+                <h3>UI/UX &amp; Web Design</h3>
+
+                <p class="service-tagline">Designed around the user.</p>
+
+                <p class="service-description">
+                  Good design isn't decoration. It's the difference between a
+                  visitor who finds what they came for and one who leaves. We
+                  shape every screen around real user journeys, testing what
+                  people actually do, not just what looks good in a mockup.
+                </p>
+              </div>
             </article>
 
-            <article class="service-row">
-              <h3>Brand &amp; Digital Identity</h3>
+            <article class="service-card">
+              <span class="service-number">04</span>
 
-              <p>
-                An identity customers recognise instantly, applied consistently
-                everywhere.
-              </p>
+              <div class="service-content">
+                <h3>Brand &amp; Digital Identity</h3>
+
+                <p class="service-tagline">The identity that stays with you.</p>
+
+                <p class="service-description">
+                  We create the visual system — logo, colour, type and tone —
+                  that keeps your brand consistent across every screen, every
+                  platform, every touchpoint.
+                </p>
+              </div>
             </article>
           </div>
         </div>
