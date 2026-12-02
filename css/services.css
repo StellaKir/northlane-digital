@@ -84,14 +84,6 @@
 }
 
 /* =========================
-   SERVICES LIST
-========================== */
-
-.services-list {
-  margin-top: 65px;
-}
-
-/* =========================
    SMALL LABEL
 ========================== */
 
@@ -116,13 +108,10 @@
 /* =========================
    SERVICE CARDS
 ========================== */
-
 .services-list {
-  margin-top: 65px;
-
+  margin-top: 15px;
   display: flex;
   flex-direction: column;
-
   gap: 34px;
 }
 
@@ -178,6 +167,41 @@
   z-index: 4;
 }
 
+.services-intro {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  align-items: start;
+  gap: 40px;
+}
+
+.services-heading-wrap {
+  display: block;
+  padding-left: 35px;
+}
+
+.services-title {
+  white-space: normal;
+  width: max-content;
+  max-width: none;
+  font-size: clamp(52px, 5.2vw, 82px);
+  line-height: 1.08;
+}
+
+.services-kicker {
+  width: 100%;
+  text-align: left;
+  margin: 100px 0 0;
+  padding-left: 0;
+  transform: none;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.13em;
+  color: #8193aa;
+  text-transform: uppercase;
+  grid-column: 1 / -1;
+  justify-self: stretch;
+}
+
 /* NUMBER */
 
 .service-number {
@@ -230,4 +254,39 @@
   line-height: 1.8;
 
   color: var(--color-text-muted);
+}
+
+/* =========================
+   SERVICE CARD HOVER EFFECT
+========================== */
+
+.service-card {
+  transition:
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 700ms ease,
+    box-shadow 700ms ease;
+
+  will-change: transform;
+}
+
+.service-card:hover {
+  transform: translateY(-7px) scale(1.008);
+
+  border-color: rgba(232, 160, 32, 0.55);
+
+  box-shadow:
+    0 0 0 1px rgba(232, 160, 32, 0.08),
+    0 12px 35px rgba(232, 160, 32, 0.07);
+
+  z-index: 10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card {
+    transition: none;
+  }
+
+  .service-card:hover {
+    transform: none;
+  }
 }

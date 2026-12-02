@@ -78,3 +78,31 @@ const heroObserver = new IntersectionObserver(
 );
 
 heroObserver.observe(heroSection);
+
+const preview = document.querySelector(".project-preview");
+const previewCard = document.querySelector(".project-browser");
+
+if (preview && previewCard) {
+  preview.addEventListener("mousemove", (e) => {
+    const rect = preview.getBoundingClientRect();
+
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+
+    const rotateY = (x - 0.5) * 12;
+    const rotateX = (0.5 - y) * 12;
+
+   previewCard.style.transition = "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)";
+    previewCard.style.transform = `
+      rotateX(${rotateX}deg)
+      rotateY(${rotateY}deg)
+      scale(0.98)
+    `;
+  });
+
+  preview.addEventListener("mouseleave", () => {
+    previewCard.style.transition = "transform 0.8s cubic-bezier(0.22, 1, 0.36, 1)";
+    previewCard.style.transform = "rotateX(0) rotateY(0) scale(1)";
+  });
+}
+
