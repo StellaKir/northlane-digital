@@ -34,6 +34,7 @@
 
     <!-- Responsive -->
     <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/legaltermspriv.css" />
   </head>
 
   <body>
@@ -457,39 +458,30 @@
             <div class="eyebrow">Process</div>
 
             <h2 class="process-title">
-              Simple. Transparent.
-              <span class="text-accent">Intentional.</span>
+              A clear process.
+              <span class="text-accent">From idea to launch.</span>
             </h2>
-
-            <p class="process-intro">
-              Great work starts with collaboration. You bring the vision and
-              industry insight; we bring strategy, design, and development to
-              make it real.
-            </p>
           </div>
 
           <div class="process-grid">
             <article class="process-step">
               <span class="process-number">01</span>
-
-              <h3>Approach</h3>
-
-              <p>We listen, learn, and define a clear direction together.</p>
+              <h3>Discovery</h3>
+              <p>
+                We understand the business, the audience and what success needs
+                to look like.
+              </p>
             </article>
 
             <article class="process-step">
               <span class="process-number">02</span>
-
               <h3>Strategy &amp; Scope</h3>
-
               <p>We define the direction, scope, timeline, and investment.</p>
             </article>
 
             <article class="process-step">
               <span class="process-number">03</span>
-
               <h3>Design &amp; Build</h3>
-
               <p>
                 We design, develop, refine, and keep you involved throughout.
               </p>
@@ -497,9 +489,7 @@
 
             <article class="process-step">
               <span class="process-number">04</span>
-
               <h3>Launch &amp; Support</h3>
-
               <p>
                 We launch with confidence and remain available as your business
                 grows.
@@ -515,9 +505,10 @@
             <div class="eyebrow">Contact</div>
 
             <h2 class="contact-title">
-              Every great project
-              <span>starts</span>
-              <span>with a <span class="text-accent">conversation.</span></span>
+              Have a project
+              <span>in mind? Let's</span>
+              <span>start with a</span>
+              <span class="text-accent">conversation.</span>
             </h2>
 
             <p class="contact-kicker">Strategy · Design · Development</p>
@@ -559,11 +550,14 @@
                 <label for="projectType">Project Type</label>
 
                 <select id="projectType" name="projectType">
-                  <option value="">Select one</option>
-                  <option value="website">Website</option>
-                  <option value="web-app">Web App</option>
-                  <option value="mobile-app">Mobile App</option>
-                  <option value="branding">Branding</option>
+                  <option value="" disabled selected>
+                    Select your project type
+                  </option>
+                  <option value="website">Website & Digital Products</option>
+                  <option value="mobile-app">Mobile Apps</option>
+                  <option value="ui-ux">UI/UX & Web Design</option>
+                  <option value="branding">Brand & Digital Identity</option>
+                  <option value="other">Something else</option>
                 </select>
               </div>
             </div>
@@ -636,12 +630,23 @@
         <p class="footer-copy">© 2026 Northlane Digital</p>
 
         <nav class="footer-links" aria-label="Footer navigation">
-          <a href="#">Privacy</a>
-          <a href="#">Terms</a>
-          <a href="#">Legal</a>
+          <a href="privacy.html" data-legal="privacy.html">Privacy</a>
+          <a href="terms.html" data-legal="terms.html">Terms</a>
+          <a href="impressum.html" data-legal="impressum.html">Legal</a>
         </nav>
       </div>
     </footer>
+
+    <!-- LEGAL MODAL -->
+    <div class="legal-modal" id="legalModal" aria-hidden="true">
+      <div class="legal-overlay"></div>
+
+      <div class="legal-window" role="dialog" aria-modal="true">
+        <button class="legal-close" aria-label="Close">&times;</button>
+
+        <div class="legal-content" id="legalContent"></div>
+      </div>
+    </div>
 
     <script type="module" src="js/main.js"></script>
   </body>

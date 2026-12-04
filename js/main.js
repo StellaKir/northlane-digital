@@ -1,6 +1,8 @@
 import "./navbar.js";
 import "./projects.js";
 import "./animations.js";
+import "./legaltermspriv.js";
+
 
 const typingElement = document.getElementById("typingText");
 
@@ -79,11 +81,16 @@ const heroObserver = new IntersectionObserver(
 
 heroObserver.observe(heroSection);
 
-const preview = document.querySelector(".project-preview");
-const previewCard = document.querySelector(".project-browser");
+// PROJECT 3D TILT EFFECT
 
-if (preview && previewCard) {
+const preview = document.querySelector(".project-preview");
+
+if (preview) {
   preview.addEventListener("mousemove", (e) => {
+    const previewCard = preview.querySelector(".project-browser");
+
+    if (!previewCard) return;
+
     const rect = preview.getBoundingClientRect();
 
     const x = (e.clientX - rect.left) / rect.width;
@@ -92,7 +99,8 @@ if (preview && previewCard) {
     const rotateY = (x - 0.5) * 12;
     const rotateX = (0.5 - y) * 12;
 
-   previewCard.style.transition = "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)";
+    previewCard.style.transition = "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)";
+
     previewCard.style.transform = `
       rotateX(${rotateX}deg)
       rotateY(${rotateY}deg)
@@ -101,8 +109,11 @@ if (preview && previewCard) {
   });
 
   preview.addEventListener("mouseleave", () => {
+    const previewCard = preview.querySelector(".project-browser");
+
+    if (!previewCard) return;
+
     previewCard.style.transition = "transform 0.8s cubic-bezier(0.22, 1, 0.36, 1)";
     previewCard.style.transform = "rotateX(0) rotateY(0) scale(1)";
   });
 }
-

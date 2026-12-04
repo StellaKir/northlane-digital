@@ -28,11 +28,8 @@
 
 .footer-copy {
   font-family: var(--font-mono);
-
-  font-size: 9px;
-
+  font-size: 12px;
   letter-spacing: 0.16em;
-
   color: #718ca8;
 }
 
@@ -43,14 +40,13 @@
 .footer-links {
   display: flex;
   align-items: center;
-
   gap: 28px;
 }
 
 .footer-links a {
   font-family: var(--font-mono);
 
-  font-size: 9px;
+  font-size: 12px;
 
   letter-spacing: 0.16em;
 

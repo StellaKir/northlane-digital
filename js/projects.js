@@ -12,6 +12,7 @@ const projects = [
   {
     category: "WEB DESIGN & DEV",
     name: "Exlibris Zevgoli",
+    image: "assets/images/projects/exlibris.png",
     meta: "Digital archive · 2025",
     challenge:
       "A decades-long exlibris collection with no organised, presentable home online.",
@@ -23,10 +24,12 @@ const projects = [
     previewLabel: "A LIVING DIGITAL ARCHIVE",
     previewTitle: "Exlibris Zevgoli",
     previewText: "Explore the world of exlibris."
+    
   },
   {
     category: "BRAND & APP DEV",
     name: "Didasko",
+    image: "assets/images/projects/didasko.png",
     meta: "Educational platform · 2025",
     challenge:
       "Tutors needed one place to manage students, classes and schedules — nothing off the shelf fit them.",
@@ -42,6 +45,7 @@ const projects = [
   {
     category: "BRANDING & IDENTITY",
     name: "The Jo.An. Project",
+    image: "assets/images/projects/joan.jpg",
     meta: "Brand identity concept · 2025",
     challenge:
       "A handmade product line with real products, but no visual identity to carry them.",
@@ -62,30 +66,45 @@ function renderProject(index) {
   const project = projects[index];
 
   preview.innerHTML = `
-    <div class="project-browser">
-      <div class="project-browser-bar">
-        <span class="project-browser-brand">${project.name}</span>
-        <span class="project-browser-label">${project.previewLabel}</span>
-      </div>
+    <div class="project-browser ${
+  project.name !== "Exlibris Zevgoli" ? "image-only" : ""
+}">
+  ${
+    project.name === "Exlibris Zevgoli"
+      ? `
+        <div class="project-browser-bar">
+          <span class="project-browser-brand">${project.name}</span>
+          <span class="project-browser-label">${project.previewLabel}</span>
+        </div>
+      `
+      : ""
+  }
 
-      <div class="project-browser-content">
+      <div class="project-browser-content ${
+  project.name !== "Exlibris Zevgoli" ? "full-preview" : ""
+}">
+  ${
+    project.name === "Exlibris Zevgoli"
+      ? `
         <div class="project-browser-copy">
           <span class="project-browser-eyebrow">
             — ${project.previewLabel}
           </span>
-
           <h3>${project.previewTitle}</h3>
-
           <p>${project.previewText}</p>
         </div>
+      `
+      : ""
+  }
 
-        <div class="project-browser-art">
-          <div class="art-placeholder">
-            <span>PROJECT</span>
-            <strong>IMAGE</strong>
-          </div>
-        </div>
-      </div>
+  <div class="project-browser-art">
+    <img
+      src="${project.image}"
+      alt="${project.name}"
+      class="project-image"
+    />
+  </div>
+</div>
     </div>
   `;
 

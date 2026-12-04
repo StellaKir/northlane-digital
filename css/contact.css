@@ -11,16 +11,14 @@
 ========================== */
 
 .contact-top {
-  max-width: 860px;
-
+  width: 100%;
+  max-width: 900px;
   margin-inline: auto;
-
   text-align: center;
 }
 
 .contact .eyebrow {
   justify-content: center;
-
   margin-bottom: 28px;
 }
 
@@ -29,17 +27,20 @@
 ========================== */
 
 .contact-title {
-  font-size: clamp(42px, 4vw, 62px);
+  width: 100%;
+  max-width: 850px;
+  margin-inline: auto;
+  font-size: clamp(52px, 5.2vw, 82px);
   font-weight: 800;
-
   line-height: 1.04;
   letter-spacing: -0.045em;
-
+  text-align: center;
   color: var(--color-text);
 }
 
 .contact-title > span {
   display: block;
+  text-align: center;
 }
 
 /* =========================
@@ -324,4 +325,23 @@
   font-weight: 600;
 
   color: var(--color-text);
+}
+
+/* =========================
+   SELECT DROPDOWN OPTIONS
+========================== */
+
+.form-group select {
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.form-group select option {
+  background-color: #111c2b;
+  color: #e8edf5;
+}
+
+.form-group select option:checked {
+  background-color: #e8a020;
+  color: #07111e;
 }
