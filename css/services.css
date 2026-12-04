@@ -19,26 +19,8 @@
    INTRO
 ========================== */
 
-.services-intro {
-  display: flex;
-  flex-direction: column;
-}
-
 .services .eyebrow {
   margin-bottom: 38px;
-}
-
-/* =========================
-   HEADING AREA
-========================== */
-
-.services-heading-wrap {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-
-  gap: 70px;
-
-  align-items: start;
 }
 
 /* =========================
@@ -46,18 +28,19 @@
 ========================== */
 
 .services-title {
-  max-width: 580px;
+  width: max-content;
+  max-width: none;
 
   display: flex;
   flex-direction: column;
 
-  font-size: clamp(46px, 4vw, 64px);
+  white-space: normal;
 
+  font-size: clamp(52px, 5.2vw, 82px);
   font-weight: 800;
 
   letter-spacing: -0.05em;
-
-  line-height: 1.05;
+  line-height: 1.08;
 }
 
 /* =========================
@@ -116,38 +99,6 @@
 }
 
 .service-card:nth-child(1) {
-  z-index: 1;
-}
-
-.service-card:nth-child(2) {
-  z-index: 2;
-}
-
-.service-card:nth-child(3) {
-  z-index: 3;
-}
-
-.service-card:nth-child(4) {
-  z-index: 4;
-}
-
-.service-card {
-  position: sticky;
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 28px;
-
-  min-height: 250px;
-
-  padding: 52px 60px;
-
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-
-  background: #081626;
-}
-
-.service-card:nth-child(1) {
   top: 100px;
   z-index: 1;
 }
@@ -177,14 +128,6 @@
 .services-heading-wrap {
   display: block;
   padding-left: 35px;
-}
-
-.services-title {
-  white-space: normal;
-  width: max-content;
-  max-width: none;
-  font-size: clamp(52px, 5.2vw, 82px);
-  line-height: 1.08;
 }
 
 .services-kicker {
@@ -261,6 +204,21 @@
 ========================== */
 
 .service-card {
+  position: sticky;
+
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 28px;
+
+  min-height: 250px;
+
+  padding: 52px 60px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+
+  background: #081626;
+
   transition:
     transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 700ms ease,

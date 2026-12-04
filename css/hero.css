@@ -699,10 +699,15 @@
   color: #7489a1;
 
   background: rgba(5, 14, 25, 0.86);
+  transition:
+    color 280ms ease,
+    border-color 280ms ease,
+    background-color 280ms ease;
 }
 
 .hero-step span {
   color: var(--color-accent);
+  transition: color 280ms ease;
 }
 
 .hero-step-one {
@@ -803,17 +808,6 @@
     0 0 0 1px rgba(242, 165, 22, 0.08);
 }
 
-/* =========================
-   STEP LABEL TRANSITION
-========================== */
-
-.hero-step {
-  transition:
-    color 280ms ease,
-    border-color 280ms ease,
-    background-color 280ms ease;
-}
-
 /* SKETCH */
 .hero-card-sketch:hover ~ .hero-step-one {
   color: #ffffff;
@@ -839,10 +833,6 @@
   border-color: rgba(242, 165, 22, 0.35);
 
   background-color: rgba(7, 18, 34, 0.96);
-}
-
-.hero-step span {
-  transition: color 280ms ease;
 }
 
 .hero-card-sketch:hover ~ .hero-step-one span,

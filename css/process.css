@@ -77,6 +77,13 @@
   padding: 28px 28px 28px 0;
 
   border-right: 1px solid var(--color-border);
+
+  opacity: 0;
+  transform: translateY(28px);
+
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .process-step:not(:first-child) {
@@ -100,11 +107,17 @@
   font-weight: 700;
 
   line-height: 1;
-
   letter-spacing: -0.04em;
 
   color: rgba(109, 109, 109, 0.47);
-  transition: color 350ms ease;
+
+  transform: translateY(12px) scale(0.85);
+  opacity: 0;
+
+  transition:
+    color 350ms ease,
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 650ms ease;
 }
 
 /* =========================
@@ -137,10 +150,6 @@
    HOVER
 ========================== */
 
-.process-step {
-  transition: background-color var(--transition-normal);
-}
-
 .process-step:hover .process-number {
   color: rgba(242, 165, 22, 0.58);
 }
@@ -148,14 +157,6 @@
 /* =========================
    SCROLL REVEAL
 ========================== */
-
-.process-step {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 700ms ease,
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-}
 
 .process.is-visible .process-step {
   opacity: 1;
@@ -179,15 +180,6 @@
 }
 
 /* Number animation */
-
-.process-number {
-  transform: translateY(12px) scale(0.85);
-  opacity: 0;
-  transition:
-    color 350ms ease,
-    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 650ms ease;
-}
 
 .process.is-visible .process-number {
   transform: translateY(0) scale(1);

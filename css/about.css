@@ -166,10 +166,6 @@
   position: relative;
 }
 
-/* ================================
-   ABOUT ILLUSTRATION
-================================ */
-
 .about-illustration {
   position: absolute;
 
@@ -180,6 +176,8 @@
   max-width: 740px;
 
   aspect-ratio: 1 / 1;
+
+  overflow: visible;
 
   z-index: 1;
 }
@@ -204,14 +202,6 @@
   object-fit: contain;
 
   z-index: 1;
-}
-
-/* ================================
-   AMBIENT EFFECTS
-================================ */
-
-.about-illustration {
-  overflow: visible;
 }
 
 /* ================================
@@ -309,7 +299,7 @@
     transparent
   );
 
-  filter: blur(px);
+  filter: blur(2px);
 
   opacity: 0;
 

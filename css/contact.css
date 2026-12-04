@@ -168,11 +168,6 @@
   background: rgba(255, 255, 255, 0.05);
 }
 
-/* select */
-.form-group select {
-  cursor: pointer;
-}
-
 /* =========================
    MESSAGE
 ========================== */

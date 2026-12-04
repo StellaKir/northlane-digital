@@ -122,17 +122,6 @@
   color: var(--color-text);
 }
 
-@media (max-width: 700px) {
-  .legal-modal {
-    padding: 10px;
-  }
-
-  .legal-window {
-    height: 94vh;
-    padding: 55px 22px 30px;
-  }
-}
-
 /* =========================
    LEGAL PAGES
 ========================== */
@@ -524,13 +513,6 @@
   pointer-events: auto;
 }
 
-.legal-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(2, 8, 16, 0.88);
-  backdrop-filter: blur(12px);
-}
-
 .legal-window {
   position: relative;
   z-index: 1;
@@ -548,10 +530,6 @@
 
 .legal-modal.is-open .legal-window {
   transform: translateY(0);
-}
-
-.legal-content {
-  color: #eef4fb;
 }
 
 @media (max-width: 700px) {
