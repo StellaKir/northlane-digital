@@ -228,15 +228,13 @@
 }
 
 .service-card:hover {
-  transform: translateY(-7px) scale(1.008);
+  transform: scale(1.008);
 
   border-color: rgba(232, 160, 32, 0.55);
 
   box-shadow:
     0 0 0 1px rgba(232, 160, 32, 0.08),
     0 12px 35px rgba(232, 160, 32, 0.07);
-
-  z-index: 10;
 }
 
 @media (prefers-reduced-motion: reduce) {
