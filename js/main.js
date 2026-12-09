@@ -2,6 +2,7 @@ import "./navbar.js";
 import "./projects.js";
 import "./animations.js";
 import "./legaltermspriv.js";
+import "./about.js";
 
 
 const typingElement = document.getElementById("typingText");

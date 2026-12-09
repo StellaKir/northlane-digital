@@ -1,384 +1,684 @@
 /* =========================
-   ABOUT
+   ABOUT – INTERACTIVE TEAM
 ========================== */
 
 .about {
   border-bottom: 1px solid var(--color-border);
 }
 
-/* =========================
-   TOP
-========================== */
-
-.about-top {
-  max-width: 620px;
-}
-
-.about .eyebrow {
-  margin-bottom: 28px;
+.about-container {
+  width: 100%;
 }
 
 /* =========================
-   TITLE
+   MAIN STAGE
 ========================== */
 
-.about-title {
-  max-width: 600px;
+.about .stage {
+  position: relative;
+  container-type: inline-size;
 
-  font-size: clamp(40px, 3.5vw, 56px);
+  width: 100%;
+  max-width: 1600px;
+  aspect-ratio: 3 / 2;
+
+  margin: 0 auto;
+
+  overflow: hidden;
+  color: #f1e8d6;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.about .photo {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 55%,
+    #10213d 0%,
+    #08111f 70%
+  );
+}
+
+.about .vig {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+}
+
+/* =========================
+   TYPOGRAPHY
+========================== */
+
+.about .role {
+  font-family: var(--font-mono);
+
+  font-size: max(10px, 0.9cqw);
+  font-weight: 500;
+
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+
+  color: #d9a850;
+}
+
+.about .stage h3 {
+  margin: 0;
+
+  font-family: var(--font-heading);
+  font-size: 6cqw;
+  font-weight: 400;
+
+  line-height: 1;
+  letter-spacing: -0.04em;
+
+  color: #f1e8d6;
+}
+
+.about .body p {
+  margin: 0;
+
+  font-family: var(--font-body);
+  font-size: max(13px, 1.2cqw);
+
+  line-height: 1.7;
+
+  color: #e2daca;
+}
+
+.about .body p + p {
+  margin-top: 1.1cqw;
+}
+
+/* =========================
+   SECTION LABEL
+========================== */
+
+.about .lbl {
+  position: absolute;
+  top: 3.2cqw;
+  left: 5cqw;
+
+  z-index: 6;
+
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+
+  font-family: var(--font-mono);
+  font-size: max(10px, 0.9cqw);
+
+  letter-spacing: 0.22em;
+}
+
+.about .lbl b {
+  display: block;
+
+  width: 2.5cqw;
+  height: 1px;
+
+  background: #d9a850;
+}
+
+/* =========================
+   MAIN TITLE
+========================== */
+
+.about .title {
+  position: absolute;
+  top: 8cqw;
+  left: 0;
+  right: 0;
+
+  z-index: 4;
+
+  width: auto;
+
+  text-align: center;
+  pointer-events: none;
+
+  font-family: var(--font-heading);
+  font-size: 5.2cqw;
   font-weight: 800;
 
-  line-height: 1.05;
-  letter-spacing: -0.045em;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
 
-  color: var(--color-text);
+  color: #f1e8d6;
+
+  transition: opacity 0.5s ease;
 }
 
-/* δεύτερη γραμμή */
-.about-title-second {
-  display: block;
-
-  color: var(--color-text);
+.about .title span {
+  color: #e3b568;
 }
 
-/* ΜΟΝΟ το personal */
-.about-title .text-accent {
-  color: var(--color-accent);
-}
-
-/* =========================
-   SUBTITLE
-========================== */
-
-.about-subtitle {
-  max-width: 500px;
-
-  margin-top: 24px;
-
-  font-size: 14px;
-  line-height: 1.75;
-
-  color: var(--color-text-muted);
+.about .stage[data-a]:not([data-a=""]) .title {
+  opacity: 0;
 }
 
 /* =========================
-   TEAM
+   TEAM NAMES
 ========================== */
 
-.about-team {
-  display: grid;
-  position: relative;
-  z-index: 3;
+.about .nm {
+  position: absolute;
+  bottom: 5cqw;
 
-  grid-template-columns: 1fr 1fr;
+  z-index: 6;
 
-  gap: 90px;
+  transition:
+    opacity 0.6s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
 
-  margin-top: 95px;
+/* Stella – right */
+.about .nm.i {
+  right: 10cqw;
+  left: auto;
+  text-align: right;
+}
+
+/* Ioanna – left */
+.about .nm.s {
+  left: 10cqw;
+  right: auto;
+  text-align: left;
+}
+
+.about .nm .role {
+  margin-top: 0.8cqw;
+}
+
+.about .nm.s .role {
+  margin-left: auto;
+}
+
+.about .nm .plus {
+  margin-top: 1.4cqw;
+}
+
+.about .stage[data-a]:not([data-a=""]) .nm {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* =========================
-   TEAM MEMBER
+   INTERACTIVE PLUS BUTTON
 ========================== */
 
-.team-member {
-  display: block;
-
-  max-width: 500px;
+.about .plus {
+  display: inline-flex;
+  align-items: center;
+  gap: 1cqw;
 
   padding: 0;
 
   border: 0;
-}
-
-/* =========================
-   SMALL ORANGE LINE
-========================== */
-
-.team-line {
-  width: 28px;
-  height: 2px;
-
-  margin-bottom: 19px;
-
-  background-color: var(--color-accent);
-}
-
-/* =========================
-   NAME
-========================== */
-
-.team-member h3 {
-  margin: 0 0 7px;
-
-  font-size: 20px;
-  font-weight: 700;
-
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-
-  color: var(--color-text);
-}
-
-/* =========================
-   ROLE
-========================== */
-
-.team-role {
-  display: block;
-
-  margin-bottom: 19px;
+  background: none;
 
   font-family: var(--font-mono);
+  font-size: max(10px, 0.85cqw);
 
-  font-size: 9px;
-  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: #f1e8d6;
 
-  line-height: 1.4;
+  cursor: pointer;
+}
 
-  letter-spacing: 0.16em;
+.about .plus span {
+  padding-bottom: 2px;
 
-  text-transform: uppercase;
+  border-bottom: 1px solid rgba(227, 181, 104, 0.5);
 
-  color: var(--color-accent);
+  transition: border-color 0.3s ease;
+}
+
+.about .plus i {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.6cqw;
+  height: 2.6cqw;
+  min-width: 22px;
+  min-height: 22px;
+
+  border: 1px solid #e3b568;
+  border-radius: 50%;
+
+  color: #e3b568;
+  font-size: max(14px, 1.4cqw);
+  font-style: normal;
+  line-height: 1;
+
+  transition: background 0.3s ease;
+}
+
+.about .plus i::after {
+  content: "";
+
+  position: absolute;
+  inset: -1px;
+
+  border: 1px solid #e3b568;
+  border-radius: 50%;
+
+  animation: aboutPlusPulse 2.4s ease-out infinite;
+}
+
+.about .plus:hover span {
+  border-bottom-color: #e3b568;
+}
+
+.about .plus:hover i {
+  background: rgba(227, 181, 104, 0.16);
 }
 
 /* =========================
-   DESCRIPTION
+   ANIMATED CONNECTION
 ========================== */
 
-.team-member p {
-  max-width: 420px;
-
-  margin: 0;
-
-  font-size: 14px;
-  line-height: 1.7;
-
-  color: var(--color-text-muted);
-}
-
-/* ================================
-   ABOUT ILLUSTRATION
-================================ */
-
-.about-container {
-  position: relative;
-}
-
-.about-illustration {
+.about svg.arcs {
   position: absolute;
+  inset: 0;
 
-  top: -30px;
-  right: 200px;
-
-  width: 38%;
-  max-width: 740px;
-
-  aspect-ratio: 1 / 1;
-
-  overflow: visible;
-
-  z-index: 1;
-}
-
-.about-illustration img {
-  position: absolute;
-  display: block;
-  height: auto;
-}
-
-.about-team-image {
-  position: absolute;
-
-  top: 0;
-  left: 0;
-
-  display: block;
+  z-index: 5;
 
   width: 100%;
-  height: auto;
-
-  object-fit: contain;
-
-  z-index: 1;
-}
-
-/* ================================
-   LAMP GLOW
-================================ */
-
-.lamp-glow {
-  position: absolute;
-
-  width: 95px;
-  height: 95px;
-  top: 25%;
-  right: 5%;
-
-  border-radius: 50%;
-
-  background: radial-gradient(
-    circle,
-    rgba(232, 160, 32, 0.7) 0%,
-    rgba(232, 160, 32, 0.35) 30%,
-    rgba(232, 160, 32, 0.1) 55%,
-    transparent 75%
-  );
-
-  filter: blur(9px);
+  height: 100%;
 
   pointer-events: none;
+  overflow: visible;
+  transition: opacity 0.6s ease;
+}
+
+.about svg.arcs .base {
+  fill: none;
+
+  stroke: #e8a020;
+  stroke-width: 0.8;
+
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+
+  opacity: 0.55;
+
+  transition:
+    opacity 0.6s ease,
+    stroke-width 1s ease;
+}
+
+.about svg.arcs .dot {
+  fill: #e8a020;
+
+  filter: drop-shadow(0 0 4px rgba(232, 160, 32, 0.8));
+}
+
+.about svg.arcs .ring {
+  fill: none;
+
+  stroke: #e3b568;
+  stroke-width: 1;
+
+  opacity: 0.5;
+}
+
+.about svg.arcs.joined .base {
+  stroke-width: 1.2;
+  opacity: 0.9;
+}
+
+.about .stage[data-a]:not([data-a=""]) svg.arcs {
+  opacity: 1;
+}
+
+.about .stage[data-a]:not([data-a=""]) svg.arcs .base {
+  opacity: 0.35;
+}
+
+/* =========================
+   DETAILS OVERLAY
+========================== */
+
+.about .dimall {
+  position: absolute;
+  inset: 0;
 
   z-index: 4;
 
-  animation: lampFlicker 4.8s ease-in-out infinite;
-}
-/* ================================
-   LAPTOP GLOW
-================================ */
+  background: rgba(5, 13, 26, 0.62);
 
-.laptop-glow {
-  position: absolute;
-
-  width: 190px;
-  height: 25px;
-
-  top: 32%;
-  left: 13%;
-
-  border-radius: 50%;
-
-  background: radial-gradient(
-    ellipse at center,
-    rgba(210, 230, 255, 0.85) 0%,
-    rgba(200, 220, 245, 0.48) 28%,
-    rgba(180, 210, 240, 0.2) 72%,
-    transparent 76%
-  );
-
-  filter: blur(14px);
-
-  pointer-events: none;
-  z-index: 1;
-
-  animation: laptopPulse 4.5s ease-in-out infinite;
-}
-
-/* ================================
-   COFFEE STEAM
-================================ */
-
-.coffee-steam {
-  position: absolute;
-
-  width: 36px;
-  height: 65px;
-
-  left: 5%;
-  top: 31%;
-
-  pointer-events: none;
-  z-index: 5;
-}
-
-.coffee-steam span {
-  position: absolute;
-
-  bottom: 0;
-
-  width: 2px;
-  height: 30px;
-
-  border-radius: 999px;
-
-  background: linear-gradient(
-    to top,
-    transparent,
-    rgba(238, 244, 251, 0.45),
-    transparent
-  );
-
-  filter: blur(2px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 
   opacity: 0;
+  pointer-events: none;
 
-  animation: steamRise 3s ease-out infinite;
+  transition: opacity 0.7s ease;
 }
 
-.coffee-steam span:nth-child(1) {
-  left: 5px;
-  animation-delay: 0s;
+.about .stage[data-a]:not([data-a=""]) .dimall {
+  opacity: 1;
+  pointer-events: auto;
+
+  cursor: pointer;
 }
 
-.coffee-steam span:nth-child(2) {
-  left: 15px;
-  animation-delay: 0.8s;
+/* =========================
+   MEMBER DETAILS
+========================== */
+
+.about .tb {
+  position: absolute;
+  top: 37%;
+
+  z-index: 6;
+
+  width: 36cqw;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transform: translateY(calc(-50% + 16px));
+
+  transition:
+    opacity 0.6s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.coffee-steam span:nth-child(3) {
-  left: 25px;
-  animation-delay: 1.6s;
+/* Stella – right */
+.about .tb.i {
+  left: 54cqw;
 }
 
-/* ================================
+/* Ioanna – left */
+.about .tb.s {
+  left: 10cqw;
+}
+
+.about .tb h3 {
+  margin: 0.6cqw 0 1.4cqw;
+}
+
+.about .tb .body {
+  padding-top: 0.5cqw;
+}
+
+.about .stage[data-a="i"] .tb.i,
+.about .stage[data-a="s"] .tb.s {
+  opacity: 1;
+  pointer-events: auto;
+
+  transform: translateY(-50%);
+}
+
+/* =========================
+   CLOSE BUTTON
+========================== */
+
+.about .cls {
+  position: absolute;
+  top: 3cqw;
+  right: 3cqw;
+
+  z-index: 8;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 3.6cqw;
+  height: 3.6cqw;
+
+  min-width: 34px;
+  min-height: 34px;
+
+  border: 1px solid #e3b568;
+  border-radius: 50%;
+
+  background: rgba(5, 13, 26, 0.7);
+
+  color: #f1e8d6;
+  font-size: max(20px, 2cqw);
+  line-height: 1;
+
+  cursor: pointer;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity 0.5s ease,
+    background 0.3s ease;
+}
+
+.about .stage[data-a]:not([data-a=""]) .cls {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.about .cls:hover {
+  background: rgba(227, 181, 104, 0.25);
+}
+
+/* =========================
+   BOTTOM HINT
+========================== */
+
+.about .hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.6cqw;
+
+  z-index: 6;
+
+  text-align: center;
+  pointer-events: none;
+
+  font-family: var(--font-mono);
+  font-size: max(9px, 0.75cqw);
+
+  letter-spacing: 0.25em;
+
+  color: #b9c6da;
+  opacity: 0.8;
+}
+
+/* =========================
    ANIMATIONS
-================================ */
+========================== */
 
-@keyframes lampFlicker {
-  0%,
-  100% {
-    opacity: 0.65;
-    transform: scale(1);
-  }
-
-  22% {
-    opacity: 0.8;
-  }
-
-  46% {
-    opacity: 0.58;
-    transform: scale(0.98);
-  }
-
-  68% {
-    opacity: 0.74;
-    transform: scale(1.02);
-  }
-}
-
-@keyframes laptopPulse {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-
-  50% {
-    opacity: 0.9;
-  }
-}
-
-@keyframes steamRise {
+@keyframes aboutPlusPulse {
   0% {
-    opacity: 0;
-    transform: translate(0, 8px) scaleY(0.7);
-  }
-
-  20% {
-    opacity: 0.45;
-  }
-
-  45% {
-    transform: translate(3px, -5px) scaleY(1);
-  }
-
-  70% {
-    opacity: 0.25;
-    transform: translate(-2px, -18px) scaleY(1.08);
+    transform: scale(1);
+    opacity: 0.7;
   }
 
   100% {
+    transform: scale(1.9);
     opacity: 0;
-    transform: translate(2px, -32px) scaleY(1.15);
   }
+}
+
+/* =========================
+   RESPONSIVE
+========================== */
+
+@media (max-width: 820px) {
+  .about .stage {
+    aspect-ratio: 4 / 5;
+  }
+
+  .about .lbl {
+    top: 5cqw;
+    left: 6cqw;
+
+    font-size: 2.6cqw;
+  }
+
+  .about .title {
+    top: 12cqw;
+
+    font-size: 9cqw;
+  }
+
+  .about .nm {
+    bottom: 8cqw;
+  }
+
+  .about .nm.i {
+    right: 6cqw;
+    left: auto;
+    text-align: right;
+  }
+
+  .about .nm.s {
+    left: 6cqw;
+    right: auto;
+    text-align: left;
+  }
+
+  .about .nm h3 {
+    font-size: 8cqw;
+  }
+
+  .about .nm .role {
+    max-width: 42cqw;
+
+    font-size: 2.2cqw;
+    letter-spacing: 0.1em;
+  }
+
+  .about .nm.i .role {
+    margin-left: auto;
+  }
+
+  .about .nm.s .role {
+    margin-left: 0;
+  }
+
+  .about .plus {
+    gap: 2cqw;
+    margin-top: 3cqw;
+  }
+
+  .about .plus span {
+    font-size: 2.3cqw;
+  }
+
+  .about .plus i {
+    width: 7cqw;
+    height: 7cqw;
+
+    font-size: 4cqw;
+  }
+
+  .about .tb,
+  .about .tb.i,
+  .about .tb.s {
+    top: 30cqw;
+    left: 6cqw;
+
+    width: 88cqw;
+
+    transform: translateY(16px);
+  }
+
+  .about .stage[data-a="i"] .tb.i,
+  .about .stage[data-a="s"] .tb.s {
+    transform: none;
+  }
+
+  .about .tb h3 {
+    font-size: 10cqw;
+    margin: 1.5cqw 0 3cqw;
+  }
+
+  .about .tb .role {
+    font-size: 2.6cqw;
+  }
+
+  .about .body p {
+    font-size: 3.3cqw;
+    line-height: 1.55;
+  }
+
+  .about .body p + p {
+    margin-top: 3cqw;
+  }
+
+  .about .cls {
+    top: 5cqw;
+    right: 5cqw;
+  }
+
+  .about .hint {
+    bottom: 3cqw;
+    font-size: 2.2cqw;
+  }
+
+  .about svg.arcs {
+    display: none;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .about *,
+  .about *::before,
+  .about *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* About – dual ambient lighting */
+
+#about,
+#about.about {
+  background-color: transparent !important;
+
+  background-image:
+    /* Blue glow – center */
+    radial-gradient(
+      ellipse 65% 75% at 50% 48%,
+      rgba(35, 91, 157, 0.22) 0%,
+      rgba(24, 66, 119, 0.13) 38%,
+      rgba(13, 35, 67, 0.05) 65%,
+      transparent 100%
+    ),
+    /* Golden glow – top right */
+    radial-gradient(
+        ellipse 45% 65% at 95% 5%,
+        rgba(201, 164, 94, 0.09) 0%,
+        rgba(201, 164, 94, 0.035) 35%,
+        transparent 75%
+      );
+
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#about .about-container,
+#about .stage {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#about .photo,
+#about .vig {
+  background: transparent !important;
 }

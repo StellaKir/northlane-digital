@@ -379,75 +379,126 @@
 
       <section id="about" class="about section">
         <div class="container about-container">
-          <!-- TOP -->
-          <div class="about-top">
-            <div class="eyebrow">About</div>
+          <div class="stage sf" id="aboutStage" data-a="">
+            <div class="photo"></div>
+            <div class="vig"></div>
 
-            <h2 class="about-title">
-              Two people.
-              <span class="about-title-second">
-                <span class="text-accent">One direction.</span>
-              </span>
-            </h2>
-          </div>
+            <svg
+              class="arcs"
+              viewBox="0 0 1000 667"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                id="aboutCurve"
+                class="base"
+                pathLength="1"
+                d="M140 470 C 330 330, 670 330, 860 470"
+              />
 
-          <!-- ABOUT ILLUSTRATION -->
-          <div class="about-illustration">
-            <img
-              src="assets/images/about-team.png"
-              class="about-team-image"
-              alt="Stella and Ioanna working together"
-            />
-            <div class="lamp-glow" aria-hidden="true"></div>
+              <circle
+                id="aboutPulse"
+                class="ring"
+                cx="500"
+                cy="400"
+                r="0"
+                opacity="0"
+              />
+              <circle id="aboutDotA" class="dot" r="5" />
+              <circle id="aboutDotB" class="dot" r="5" />
+              <circle id="aboutHaloA" class="ring" r="13" />
+              <circle id="aboutHaloB" class="ring" r="13" />
+            </svg>
 
-            <div class="laptop-glow" aria-hidden="true"></div>
-
-            <div class="coffee-steam" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
+            <div class="title">
+              Two people.<br />
+              One <span>direction.</span>
             </div>
-          </div>
 
-          <!-- TEAM -->
-          <div class="about-team">
+            <div class="lbl">
+              <b></b>
+              ABOUT
+            </div>
+
             <!-- STELLA -->
-            <article class="team-member">
-              <div class="team-line"></div>
-
+            <div class="nm i">
               <h3>Stella</h3>
+              <div class="role">WEB DEVELOPMENT</div>
 
-              <span class="team-role"> Co-Founder · Web Developer </span>
-
-              <p>
-                Stella turns ideas into things that work. With a background in
-                mathematics and computer science, she brings an analytical way
-                of thinking to every build, from the structure of a website to
-                the details users never notice. Outside Northlane, you'll find
-                her on the volleyball court with Ioanna, where they were
-                teammates long before they became co-founders.
-              </p>
-            </article>
+              <button
+                class="plus"
+                type="button"
+                data-z="i"
+                aria-label="Meet Stella"
+                aria-expanded="false"
+              >
+                <i>+</i>
+                <span data-k="Stella">MEET STELLA</span>
+              </button>
+            </div>
 
             <!-- IOANNA -->
-            <article class="team-member">
-              <div class="team-line"></div>
-
+            <div class="nm s">
               <h3>Ioanna</h3>
+              <div class="role">BRAND &amp; CREATIVE DIRECTION</div>
 
-              <span class="team-role">
-                Co-Founder · Brand &amp; Creative Direction
-              </span>
+              <button
+                class="plus"
+                type="button"
+                data-z="s"
+                aria-label="Meet Ioanna"
+                aria-expanded="false"
+              >
+                <span data-k="Ioanna">MEET IOANNA</span>
+                <i>+</i>
+              </button>
+            </div>
 
-              <p>
-                Ioanna turns ideas into brands people remember. Guided by a
-                simple rule from designer Bruno Munari — to complicate is easy,
-                to simplify is difficult — she looks at what a brand can remove
-                before deciding what it should add. Outside Northlane, you'll
-                find her on the volleyball court with Stella, where they were
-                teammates long before they became co-founders.
-              </p>
-            </article>
+            <div class="dimall"></div>
+
+            <!-- STELLA DETAILS -->
+            <div class="tb i">
+              <div class="role">WEB DEVELOPMENT</div>
+              <h3>Stella</h3>
+              <div class="body">
+                <p>
+                  I believe great digital experiences should be as functional as
+                  they are intuitive. With a background in mathematics and
+                  computer science, I approach web development with analytical
+                  thinking and attention to detail.
+                </p>
+
+                <p>
+                  I enjoy transforming ideas into digital experiences that are
+                  carefully built, easy to use and designed to work seamlessly.
+                </p>
+              </div>
+            </div>
+
+            <!-- IOANNA DETAILS -->
+            <div class="tb s">
+              <div class="role">BRAND &amp; CREATIVE DIRECTION</div>
+              <h3>Ioanna</h3>
+              <div class="body">
+                <p>
+                  I believe great brands start with a clear idea. I enjoy
+                  turning ideas into distinctive brand identities, combining
+                  strategy, creativity and thoughtful design.
+                </p>
+
+                <p>
+                  Inspired by Bruno Munari's approach to simplicity, I focus on
+                  creating work that feels intentional, communicates clearly and
+                  makes an impact.
+                </p>
+              </div>
+            </div>
+
+            <button class="cls" type="button" aria-label="Close">
+              &times;
+            </button>
+
+            <div class="hint">CLICK + TO MEET US</div>
           </div>
         </div>
       </section>
