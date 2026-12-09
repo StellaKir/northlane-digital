@@ -17,6 +17,7 @@ const projects = [
     mediaType: "image",
 media: "assets/projects/ExLibris_slide_v3.png",
     meta: "Digital archive · 2025",
+    tag: "V&A ZEVGOLIS · LIVE SITE",
     challenge:
       "A decades-long exlibris collection with no organised, presentable home online.",
     work:
@@ -28,6 +29,7 @@ media: "assets/projects/ExLibris_slide_v3.png",
     previewTitle: "Exlibris Zevgoli",
     previewText: "Explore the world of exlibris."
     
+    
   },
   {
     category: "BRAND & APP DEV",
@@ -35,6 +37,7 @@ media: "assets/projects/ExLibris_slide_v3.png",
     mediaType: "video",
 media: "assets/projects/Didasko_demo_v2.mp4",
     meta: "Educational platform · 2025",
+    tag: "DIDASKO · PRODUCT PREVIEW",
     challenge:
       "Tutors needed one place to manage students, classes and schedules — nothing off the shelf fit them.",
     work:
@@ -52,6 +55,7 @@ media: "assets/projects/Didasko_demo_v2.mp4",
     mediaType: "video",
 media: "assets/projects/JoAn_photo_motion_v2.mp4",
     meta: "Brand identity concept · 2025",
+    tag: "JO.AN. · BRAND IDENTITY CONCEPT",
     challenge:
       "A handmade product line with real products, but no visual identity to carry them.",
     work:
@@ -73,6 +77,7 @@ function renderProject(index) {
   
 preview.innerHTML = `
   <div class="project-media-frame">
+  <span class="project-media-tag">${project.tag}</span>
     ${
       project.mediaType === "video"
         ? `
