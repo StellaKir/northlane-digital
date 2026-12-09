@@ -1,0 +1,109 @@
+/* =========================
+   RESPONSIVE NAVBAR
+========================== */
+
+.navbar-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.025);
+
+  cursor: pointer;
+}
+
+.navbar-toggle span {
+  display: block;
+  width: 17px;
+  height: 1.5px;
+
+  background: var(--color-text);
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+  }
+
+  .navbar-nav {
+    display: none;
+  }
+
+  .navbar-actions {
+    display: none;
+  }
+
+  .navbar-toggle {
+    display: flex;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Open mobile menu */
+  .site-header.menu-open .navbar {
+    grid-template-columns: 1fr auto;
+    row-gap: 22px;
+  }
+
+  .site-header.menu-open .navbar-nav {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .site-header.menu-open .nav-link {
+    padding: 14px 0;
+    font-size: 15px;
+  }
+
+  .site-header.menu-open .nav-link::after {
+    display: none;
+  }
+
+  .site-header.menu-open .navbar-actions {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 3;
+
+    justify-content: space-between;
+    padding-bottom: 18px;
+  }
+
+  /* Hamburger to close icon */
+  .navbar-toggle span {
+    transition:
+      transform 250ms ease,
+      opacity 200ms ease;
+  }
+
+  .site-header.menu-open .navbar-toggle span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+
+  .site-header.menu-open .navbar-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .site-header.menu-open .navbar-toggle span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+}
