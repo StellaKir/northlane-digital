@@ -61,7 +61,7 @@
   letter-spacing: 0.2em;
   line-height: 1.5;
 
-  color: #d9a850;
+  color: #e8a020;
 }
 
 .about .stage h3 {
@@ -119,7 +119,7 @@
   width: 2.5cqw;
   height: 1px;
 
-  background: #d9a850;
+  background: #e8a020;
 }
 
 /* =========================
@@ -231,7 +231,7 @@
 .about .plus span {
   padding-bottom: 2px;
 
-  border-bottom: 1px solid rgba(227, 181, 104, 0.5);
+  border-bottom: 1px solid rgba(232, 160, 160, 0.5);
 
   transition: border-color 0.3s ease;
 }
@@ -248,10 +248,10 @@
   min-width: 22px;
   min-height: 22px;
 
-  border: 1px solid #e3b568;
+  border: 1px solid #e8a020;
   border-radius: 50%;
 
-  color: #e3b568;
+  color: #e8a020;
   font-size: max(14px, 1.4cqw);
   font-style: normal;
   line-height: 1;
@@ -265,14 +265,14 @@
   position: absolute;
   inset: -1px;
 
-  border: 1px solid #e3b568;
+  border: 1px solid #e8a020;
   border-radius: 50%;
 
   animation: aboutPlusPulse 2.4s ease-out infinite;
 }
 
 .about .plus:hover span {
-  border-bottom-color: #e3b568;
+  border-bottom-color: #e8a020;
 }
 
 .about .plus:hover i {
@@ -322,7 +322,7 @@
 .about svg.arcs .ring {
   fill: none;
 
-  stroke: #e3b568;
+  stroke: #e8a020;
   stroke-width: 1;
 
   opacity: 0.5;
@@ -438,7 +438,7 @@
   min-width: 34px;
   min-height: 34px;
 
-  border: 1px solid #e3b568;
+  border: 1px solid #e8a020;
   border-radius: 50%;
 
   background: rgba(5, 13, 26, 0.7);
