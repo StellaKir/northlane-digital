@@ -1,18 +1,21 @@
 
 const preview = document.querySelector(".project-preview");
-const info = document.querySelector(".project-info");
+const info = document.querySelector(".project-info-content");
 
 const nextBtn = document.querySelector(".project-next");
 const prevBtn = document.querySelector(".project-prev");
 
 const currentCounter = document.querySelector("#currentProject");
 const totalCounter = document.querySelector("#totalProjects");
+const progressFill = document.querySelector("#projectsProgressFill");
+const projectBottomLink = document.querySelector("#projectBottomLink");
 
 const projects = [
   {
     category: "WEB DESIGN & DEV",
     name: "Exlibris Zevgoli",
-    image: "assets/images/projects/exlibris.png",
+    mediaType: "image",
+media: "assets/projects/ExLibris_slide_v3.png",
     meta: "Digital archive · 2025",
     challenge:
       "A decades-long exlibris collection with no organised, presentable home online.",
@@ -29,7 +32,8 @@ const projects = [
   {
     category: "BRAND & APP DEV",
     name: "Didasko",
-    image: "assets/images/projects/didasko.png",
+    mediaType: "video",
+media: "assets/projects/Didasko_demo_v2.mp4",
     meta: "Educational platform · 2025",
     challenge:
       "Tutors needed one place to manage students, classes and schedules — nothing off the shelf fit them.",
@@ -45,7 +49,8 @@ const projects = [
   {
     category: "BRANDING & IDENTITY",
     name: "The Jo.An. Project",
-    image: "assets/images/projects/joan.jpg",
+    mediaType: "video",
+media: "assets/projects/JoAn_photo_motion_v2.mp4",
     meta: "Brand identity concept · 2025",
     challenge:
       "A handmade product line with real products, but no visual identity to carry them.",
@@ -65,48 +70,32 @@ let activeProject = 0;
 function renderProject(index) {
   const project = projects[index];
 
-  preview.innerHTML = `
-    <div class="project-browser ${
-  project.name !== "Exlibris Zevgoli" ? "image-only" : ""
-}">
-  ${
-    project.name === "Exlibris Zevgoli"
-      ? `
-        <div class="project-browser-bar">
-          <span class="project-browser-brand">${project.name}</span>
-          <span class="project-browser-label">${project.previewLabel}</span>
-        </div>
-      `
-      : ""
-  }
-
-      <div class="project-browser-content ${
-  project.name !== "Exlibris Zevgoli" ? "full-preview" : ""
-}">
-  ${
-    project.name === "Exlibris Zevgoli"
-      ? `
-        <div class="project-browser-copy">
-          <span class="project-browser-eyebrow">
-            — ${project.previewLabel}
-          </span>
-          <h3>${project.previewTitle}</h3>
-          <p>${project.previewText}</p>
-        </div>
-      `
-      : ""
-  }
-
-  <div class="project-browser-art">
-    <img
-      src="${project.image}"
-      alt="${project.name}"
-      class="project-image"
-    />
+  
+preview.innerHTML = `
+  <div class="project-media-frame">
+    ${
+      project.mediaType === "video"
+        ? `
+          <video
+            class="project-media"
+            src="${project.media}"
+            autoplay
+            muted
+            loop
+            playsinline
+          ></video>
+        `
+        : `
+          <img
+            class="project-media"
+            src="${project.media}"
+            alt="${project.name}"
+          />
+        `
+    }
   </div>
-</div>
-    </div>
-  `;
+`;
+
 
   info.innerHTML = `
     <span class="project-category">${project.category}</span>
@@ -129,27 +118,24 @@ function renderProject(index) {
       <span class="project-detail-label">RESULT</span>
       <p>${project.result}</p>
     </div>
-
-    ${
-      project.link
-        ? `
-          <div class="project-detail project-detail-link">
-            <a
-              href="${project.link}"
-              class="project-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              VISIT SITE <span>↗</span>
-            </a>
-          </div>
-        `
-        : ""
-    }
   `;
+
+    projectBottomLink.innerHTML = project.link
+    ? `
+        <a
+          href="${project.link}"
+          class="project-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          VISIT SITE <span>↗</span>
+        </a>
+      `
+    : "";
 
   currentCounter.textContent = String(index + 1).padStart(2, "0");
   totalCounter.textContent = String(projects.length).padStart(2, "0");
+progressFill.style.width = `${((index + 1) / projects.length) * 100}%`;
 }
 
 // Initial project

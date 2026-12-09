@@ -444,3 +444,83 @@
   pointer-events: none;
   z-index: 1;
 }
+
+/* =========================
+   PROJECT MEDIA
+========================== */
+
+.project-media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.4 / 1;
+  overflow: hidden;
+  border: 1px solid rgba(185, 198, 218, 0.15);
+  border-radius: 16px;
+  background: #080f1b;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.22);
+}
+
+.project-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* =========================
+   PROJECT BOTTOM ROW
+========================== */
+
+.projects-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.project-bottom-link {
+  display: flex;
+  align-items: center;
+}
+
+.project-bottom-link .project-link {
+  margin-top: 0;
+}
+
+/* =========================
+   PROJECT CONTROLS
+========================== */
+
+.projects-controls {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-bottom: 0;
+  flex-shrink: 0;
+}
+
+/* =========================
+   PROJECT PROGRESS
+========================== */
+
+.projects-progress {
+  width: 100%;
+  height: 1px;
+  margin-top: 50px;
+  background: rgba(185, 198, 218, 0.15);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#projectsProgressFill {
+  display: block;
+  width: 33.333%;
+  height: 100%;
+  background: #e8a020;
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}

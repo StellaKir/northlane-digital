@@ -343,36 +343,46 @@
                 <span>a <span class="text-accent">clear purpose.</span></span>
               </h2>
             </div>
-
-            <div class="projects-controls">
-              <span class="projects-counter">
-                <span id="currentProject">01</span>
-                <span class="projects-counter-separator">/</span>
-                <span id="totalProjects">03</span>
-              </span>
-
-              <button
-                class="project-arrow project-prev"
-                type="button"
-                aria-label="Previous project"
-              >
-                <
-              </button>
-
-              <button
-                class="project-arrow project-next"
-                type="button"
-                aria-label="Next project"
-              >
-                >
-              </button>
-            </div>
           </div>
 
           <div class="project-showcase">
             <div class="project-preview"></div>
 
-            <div class="project-info"></div>
+            <div class="project-info">
+              <div class="project-info-content"></div>
+
+              <div class="projects-bottom-row">
+                <div class="project-bottom-link" id="projectBottomLink"></div>
+
+                <div class="projects-controls">
+                  <span class="projects-counter">
+                    <span id="currentProject">01</span>
+                    <span class="projects-counter-separator">/</span>
+                    <span id="totalProjects">03</span>
+                  </span>
+
+                  <button
+                    class="project-arrow project-prev"
+                    type="button"
+                    aria-label="Previous project"
+                  >
+                    ←
+                  </button>
+
+                  <button
+                    class="project-arrow project-next"
+                    type="button"
+                    aria-label="Next project"
+                  >
+                    →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="projects-progress">
+            <span id="projectsProgressFill"></span>
           </div>
         </div>
       </section>
